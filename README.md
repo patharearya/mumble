@@ -1,5 +1,5 @@
-[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](docs/mumble-demo.mp4)
-*29-second demo animation. Click it to watch with sound.*
+[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](docs/mumble-demo.mp4?raw=true)
+*29-second demo animation. [Download it with sound](docs/mumble-demo.mp4?raw=true).*
 
 # Mumble
 
