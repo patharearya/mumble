@@ -1,0 +1,6 @@
+{
+  "name": "mumble",
+  "private": true,
+  "scripts": { "test": "node test/extension.test.js" },
+  "devDependencies": { "playwright": "^1.63.0" }
+}
