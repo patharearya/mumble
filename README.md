@@ -1,11 +1,9 @@
-[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](docs/mumble-demo.mp4?raw=true)
-*29-second demo animation. [Download it with sound](docs/mumble-demo.mp4?raw=true).*
+[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](https://patharearya.github.io/mumble/mumble-demo.mp4)
+*29-second demo animation. [Watch it with sound](https://patharearya.github.io/mumble/mumble-demo.mp4).*
 
 # Mumble
 
 A small creature in the corner of Chrome that tells you when Claude needs you.
-
-![Mumble working, finished, and asking for permission](docs/mumble.png)
 
 ## Why I made it
 
