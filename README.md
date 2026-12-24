@@ -22,7 +22,7 @@ It also:
 - handles several chats at once and names the one that needs you
 - stays quiet if you're already looking at that chat
 - floats on top of other apps if you want
-- lets you use your own picture as the creature
+- lets you use your own pictures as the creature: normal, talking and sleeping
 
 ## Install
 

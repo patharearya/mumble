@@ -71,6 +71,14 @@ let fails=0; const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':JSON.strin
  await ot.bringToFront();await W(900);await shot('10-custom-talk');await cl.evaluate(()=>work());await W(900);await shot('11-custom-work');
  for(const z of ['small','large']){await sw.evaluate(async z=>{await chrome.storage.local.set({size:z});await run(publish)},z);await W(500);await shot('size-'+z)} await cl.evaluate(()=>perm('Claude wants to use Gmail: search'));await W(900);await shot('size-large-talk');
  await sw.evaluate(async()=>{await chrome.storage.local.set({size:'medium'});await run(publish)});
+ const shownPic=()=>sw.evaluate(async()=>chrome.storage.local.get(['pic','talk','sleep']));
+ await op.setInputFiles('#sleep','fixtures/sleeping.png');const t0=Date.now();while(!(await shownPic()).sleep&&Date.now()-t0<6000)await W(100);console.log('saved after',Date.now()-t0,'ms');ok('sleeping picture saved',!!(await shownPic()).sleep);await op.screenshot({path:'shots/9b-page.png',fullPage:true});
+ // read the picture on screen by its shape in the corner: sleeping is wide, normal is round
+ const look=async n=>{await ot.bringToFront();await W(900);await shot(n);const {root}=await cdp.send('DOM.getDocument',{depth:-1,pierce:true});let src='';(function w(x){if(x.nodeName==='IMG')src=x.attributes[x.attributes.indexOf('src')+1];[...(x.children||[]),...(x.shadowRoots||[])].forEach(w)})(root);const p=await shownPic();return Object.keys(p).find(k=>p[k]===src)};
+ await cl.evaluate(()=>work());ok('normal while working',await look('s-work')==='pic');
+ await cl.evaluate(()=>done('ok'));await W(3000);ok('talking when finished',await look('s-talk')==='talk');
+ await click('×');ok('sleeping when idle',await look('s-sleep')==='sleep');
+ await op.click('#remove-sleep');await W(400);ok('normal when no sleeping picture',await look('s-nosleep')==='pic');
  await op.click('#reset');await W(500);ok('reset',await sw.evaluate(async()=>!(await chrome.storage.local.get('pic')).pic));
  await cl.evaluate(()=>perm('secret text here'));await W(900);const rep=await op.evaluate(()=>chrome.runtime.sendMessage({type:'report'}));ok('report',rep.tabs[0].buttons.length===3&&!JSON.stringify(rep).includes('secret'),rep);console.log('saved',JSON.stringify(rep.tabs));
  const pu=await ctx.newPage();await pu.goto('chrome-extension://'+id+'/popup.html');await pu.setViewportSize({width:262,height:340});await pu.screenshot({path:'shots/12-popup.png'});

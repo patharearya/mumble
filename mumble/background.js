@@ -219,7 +219,7 @@ chrome.alarms.onAlarm.addListener(async () => {
 // Start working in tabs that were already open, so nothing needs reloading.
 chrome.runtime.onInstalled.addListener(async () => {
   // Trim pictures that were saved by an older version.
-  const saved = await chrome.storage.local.get(['pic', 'talk']);
+  const saved = await chrome.storage.local.get(['pic', 'talk', 'sleep']);
   for (const k in saved) if (saved[k].startsWith('data:image/png'))
     await trimPicture(await (await fetch(saved[k])).blob()).then(url => chrome.storage.local.set({ [k]: url }), () => {});
   for (const t of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {

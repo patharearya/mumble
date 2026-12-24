@@ -131,7 +131,8 @@
     let view = null, shown = '', pics = {};
     const img = el('img', ''); img.alt = '';
     const dress = () => {
-      const src = (view?.alert && pics.talk) || pics.pic;
+      const asleep = view && !view.alert && !view.working;
+      const src = (view?.alert && pics.talk) || (asleep && pics.sleep) || pics.pic;
       pal.classList.toggle('custom', !!src); wrap.toggleAttribute('data-custom', !!src);
       if (!src) return img.remove();
       if (img.src !== src) img.src = src;
@@ -173,8 +174,8 @@
 
   const page = createBuddy(document);
   let floating = null, last = null, pics = {};
-  const loadPics = () => chrome.storage.local.get(['pic', 'talk']).then(p => { pics = p; page.setPics(p); floating?.setPics(p); }).catch(() => {});
-  const onPics = c => { if (c.pic || c.talk) loadPics(); };
+  const loadPics = () => chrome.storage.local.get(['pic', 'talk', 'sleep']).then(p => { pics = p; page.setPics(p); floating?.setPics(p); }).catch(() => {});
+  const onPics = c => { if (c.pic || c.talk || c.sleep) loadPics(); };
   chrome.storage.onChanged.addListener(onPics); loadPics();
   async function popOut() {
     const w = await window.documentPictureInPicture.requestWindow({ width: 330, height: 220 });
