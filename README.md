@@ -1,3 +1,6 @@
+[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](docs/mumble-demo.mp4)
+*29-second demo animation. Click it to watch with sound.*
+
 # Mumble
 
 A small creature in the corner of Chrome that tells you when Claude needs you.
