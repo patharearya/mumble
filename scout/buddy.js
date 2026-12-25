@@ -1,7 +1,7 @@
 // Draws the creature and its speech bubble. Runs on every page, inside a closed
 // shadow root so websites can't read the bubble or press its buttons.
 (() => {
-  document.dispatchEvent(new CustomEvent('mumble-buddy-replace'));
+  document.dispatchEvent(new CustomEvent('scout-buddy-replace'));
   const onClaude = location.hostname === 'claude.ai';
   const post = m => { try { return chrome.runtime.sendMessage(m).catch(() => {}); } catch { return Promise.resolve(); } };
 
@@ -53,7 +53,7 @@
   .pop:after{content:"";position:absolute;inset:-14px -14px} /* fills the gap so the mouse can cross it */
   .left .pop{right:auto;left:calc(var(--w) + 6px)}
   .dock{position:relative}.dock:hover .pop,.dock:focus-within .pop{visibility:visible;transition-delay:0s}
-  /* Floating window: Mumble on the left, bubble on the right, scrolling if it's small. */
+  /* Floating window: Scout on the left, bubble on the right, scrolling if it's small. */
   @media (max-height:389px){
     .wrap.pip{flex-direction:row-reverse;justify-content:center;align-items:center;gap:13px;padding:6px}
     .pip .dock{flex:none}
@@ -65,7 +65,7 @@
     .pip .bubble:after{display:none}
     .pip .slot:before{content:"";position:absolute;z-index:1;left:-6px;top:calc(50% - 7px);width:12px;height:12px;background:#fff;border:solid #2B2140;border-width:0 0 2px 2px;transform:rotate(45deg)}
     .pip .ask{max-height:none}
-    .pip .see{display:none} /* clicking Mumble does the same */
+    .pip .see{display:none} /* clicking Scout does the same */
   }
   @media (max-height:150px){
     .pip .bubble{padding:6px 9px 7px;border-radius:12px}
@@ -83,7 +83,7 @@
   @keyframes speak{from{transform:scale(.1);opacity:0}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 
-  // Mumble: an original character. Swap this drawing to change the creature;
+  // Scout: an original character. Swap this drawing to change the creature;
   // keep the class names so the animations still work.
   const ART = ['svg', { viewBox: '0 0 120 112', 'aria-hidden': 'true' },
     ['ellipse', { class: 'foot f1', cx: 43, cy: 104, rx: 13, ry: 7, fill: '#402A78' }],
@@ -146,7 +146,7 @@
         const a = v.alert, mood = a ? 'alert' : v.working ? 'working' : 'asleep';
         const cls = `wrap ${mood} ${v.pip && doc !== document ? 'pip' : v.corner}`;
         if (wrap.className !== cls) wrap.className = cls; // don't restart animations for nothing
-        pal.setAttribute('aria-label', v.hasChat ? 'Go to Claude' : 'Mumble');
+        pal.setAttribute('aria-label', v.hasChat ? 'Go to Claude' : 'Scout');
         pal.title = a ? 'Go to this chat' : v.working ? 'Claude is working. Click to go there.' : 'Nothing running';
         const key = a ? JSON.stringify([a, v.more]) : '';
         if (key === shown) return;
@@ -179,7 +179,7 @@
   chrome.storage.onChanged.addListener(onPics); loadPics();
   async function popOut() {
     const w = await window.documentPictureInPicture.requestWindow({ width: 330, height: 220 });
-    w.document.title = 'Mumble';
+    w.document.title = 'Scout';
     floating = createBuddy(w.document); w.document.body.append(floating.host);
     floating.setPics(pics);
     if (last) floating.update({ ...last, pip: true });
@@ -196,7 +196,7 @@
   }
   const listen = (msg, _s, reply) => { if (msg.type === 'view') show(msg); if (msg.type === 'ping') reply(page.host.isConnected || floating ? 'here' : 'hidden'); };
   chrome.runtime.onMessage.addListener(listen);
-  document.addEventListener('mumble-buddy-replace', () => { page.host.remove(); try { chrome.runtime.onMessage.removeListener(listen); chrome.storage.onChanged.removeListener(onPics); } catch {} });
+  document.addEventListener('scout-buddy-replace', () => { page.host.remove(); try { chrome.runtime.onMessage.removeListener(listen); chrome.storage.onChanged.removeListener(onPics); } catch {} });
   const hello = () => post({ type: 'hello' }).then(show);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) hello(); });
   hello();

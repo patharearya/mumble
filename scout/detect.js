@@ -1,5 +1,5 @@
 // Runs on claude.ai only. Works out what Claude is doing by looking at the page.
-// If Claude's site changes and Mumble stops noticing things, fix the rules in RULES.
+// If Claude's site changes and Scout stops noticing things, fix the rules in RULES.
 (() => {
   const RULES = {
     working: [
@@ -19,7 +19,7 @@
   const MAX_PROMPT = 600; // longer prompts must be read in Claude, so no Yes/No for them
 
   // Replace any older copy of this script (after an update or reload).
-  document.dispatchEvent(new CustomEvent('mumble-detect-replace'));
+  document.dispatchEvent(new CustomEvent('scout-detect-replace'));
 
   const label = b => (b.innerText || b.getAttribute('aria-label') || '')
     .replace(/[^\p{L}\p{N}' ’]+/gu, ' ').replace(/\s+/g, ' ').trim()
@@ -167,7 +167,7 @@
     subtree: true, childList: true, attributes: true,
     attributeFilter: ['data-is-streaming', 'data-testid', 'aria-label', 'disabled', 'hidden']
   });
-  document.addEventListener('mumble-detect-replace', stop);
+  document.addEventListener('scout-detect-replace', stop);
 
   // Press Yes or No, but only if the prompt is exactly the one shown in the bubble.
   function press(msg) {

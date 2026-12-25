@@ -14,7 +14,7 @@ const settings = async () => ({ ...DEFAULTS, ...(await chrome.storage.local.get(
 
 // Run jobs one at a time so two tabs can't overwrite each other's state.
 let queue = loaded;
-const run = job => (queue = queue.then(job).catch(e => console.warn('[Mumble]', e)));
+const run = job => (queue = queue.then(job).catch(e => console.warn('[Scout]', e)));
 
 async function lookingAt(tabId) {
   try {
@@ -68,7 +68,7 @@ async function raise(tabId, kind) {
   if (!set.on) return;
   if (set.sound) playSound(kind);
   if (!(await creatureVisible())) {
-    chrome.notifications.create('mumble-' + tabId, {
+    chrome.notifications.create('scout-' + tabId, {
       type: 'basic', iconUrl: 'icons/128.png', title: HEADLINE[kind], message: c.title,
       requireInteraction: kind !== 'finished'
     });
@@ -77,7 +77,7 @@ async function raise(tabId, kind) {
 function clearAlert(tabId) {
   const c = chats[tabId];
   if (c) { c.alert = null; c.failed = false; }
-  chrome.notifications.clear('mumble-' + tabId);
+  chrome.notifications.clear('scout-' + tabId);
 }
 
 async function playSound(kind) {
@@ -85,7 +85,7 @@ async function playSound(kind) {
     if (!(await chrome.offscreen.hasDocument()))
       await chrome.offscreen.createDocument({ url: 'sound.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Play a short chirp when Claude needs you' });
     await chrome.runtime.sendMessage({ type: 'sound', kind });
-  } catch (e) { console.warn('[Mumble] sound', e); }
+  } catch (e) { console.warn('[Scout] sound', e); }
 }
 
 const settling = {};
@@ -191,7 +191,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 
 chrome.notifications.onClicked.addListener(nid => run(async () => {
-  const id = +nid.replace('mumble-', ''); chrome.notifications.clear(nid);
+  const id = +nid.replace('scout-', ''); chrome.notifications.clear(nid);
   await goTo(id); seen(id); await publish();
 }));
 chrome.tabs.onActivated.addListener(({ tabId }) => run(async () => { if (await lookingAt(tabId)) seen(tabId); await publish(); }));

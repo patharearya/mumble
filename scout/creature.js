@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), EMPTY = { pic: 'Mumble', talk: 'Same as normal', sleep: 'Same as normal' };
+const $ = id => document.getElementById(id), EMPTY = { pic: 'Scout', talk: 'Same as normal', sleep: 'Same as normal' };
 const KEYS = Object.keys(EMPTY);
 const say = t => ($('msg').textContent = t);
 function preview(id, url) {
@@ -25,5 +25,5 @@ async function clear(ids, message) {
   say(message);
 }
 for (const id of KEYS) $('remove-' + id).addEventListener('click', () => clear([id], 'Picture removed.'));
-$('reset').addEventListener('click', () => clear(KEYS, 'Mumble is back.'));
+$('reset').addEventListener('click', () => clear(KEYS, 'Scout is back.'));
 chrome.storage.local.get(KEYS).then(s => KEYS.forEach(id => preview(id, s[id])));

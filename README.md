@@ -1,17 +1,17 @@
-[![Mumble demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](https://patharearya.github.io/mumble/mumble-demo.mp4)
-*29-second demo animation. [Watch it with sound](https://patharearya.github.io/mumble/mumble-demo.mp4).*
+[![Scout demo: Claude asks for permission and you answer without leaving your tab](docs/demo.gif)](https://patharearya.github.io/scout/scout-demo.mp4)
+*29-second demo animation. [Watch it with sound](https://patharearya.github.io/scout/scout-demo.mp4).*
 
-# Mumble
+# Scout
 
 A small creature in the corner of Chrome that tells you when Claude needs you.
 
 ## Why I made it
 
-I'd send Claude a prompt, switch tabs, and miss that it had finished or was stuck waiting for permission. The only way to know was to keep switching back. Now Mumble tells me.
+I'd send Claude a prompt, switch tabs, and miss that it had finished or was stuck waiting for permission. The only way to know was to keep switching back. Now Scout tells me.
 
 ## What it does
 
-| Claude is... | Mumble... |
+| Claude is... | Scout... |
 | --- | --- |
 | Working | Bobs along to its headphones |
 | Finished | Opens its mouth and says "Finished!" |
@@ -29,17 +29,17 @@ It also:
 
 1. Download this repo (**Code** > **Download ZIP**) and unzip it somewhere you'll keep it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the `mumble` folder inside, the one with `manifest.json`.
+3. Click **Load unpacked** and pick the `scout` folder inside, the one with `manifest.json`.
 
-To float Mumble above other apps, hover over it on claude.ai and click **Keep on top of all apps**. Keep that Claude tab open.
+To float Scout above other apps, hover over it on claude.ai and click **Keep on top of all apps**. Keep that Claude tab open.
 
 ## Safety and privacy
 
 - **Yes only allows something once.** It never presses "Always allow".
-- **No blind approvals.** If a request is too long for the bubble, or its action can't be read, Mumble sends you to Claude instead of showing Yes and No.
+- **No blind approvals.** If a request is too long for the bubble, or its action can't be read, Scout sends you to Claude instead of showing Yes and No.
 - **It checks before pressing.** The request in Claude must still match the one you saw.
 - **Websites can't read the bubble or press its buttons.**
-- **Nothing leaves your computer.** There's no server and no tracking. Chrome asks for access to all websites because Mumble appears on every page.
+- **Nothing leaves your computer.** There's no server and no tracking. Chrome asks for access to all websites because Scout appears on every page.
 
 ## How it works
 
@@ -55,7 +55,7 @@ It's plain JavaScript with no build step and no libraries.
 
 ## Bugs only the real site showed
 
-- **"That didn't go through" when it had.** Mumble waited for the permission box to close, but Chrome pauses animations in background tabs, so the box stayed on the page. Now it also checks whether Claude's reply moved on.
+- **"That didn't go through" when it had.** Scout waited for the permission box to close, but Chrome pauses animations in background tabs, so the box stayed on the page. Now it also checks whether Claude's reply moved on.
 - **A permission request with no action.** The bubble said "Claude wants to use from Google Drive". The action's name is itself a button, and I was removing all button text.
 - **Missed questions.** A list of ten questions followed by a normal sentence counted as finished. Now it checks lists near the end too.
 

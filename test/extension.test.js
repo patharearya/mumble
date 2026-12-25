@@ -1,7 +1,7 @@
 // Loads the real extension into Chromium and runs it against a mock Claude page.
 // Run from the repo root: npm install && npx playwright install chromium && npm test
 const { chromium } = require('playwright'); const path=require('path'),fs=require('fs');
-const EXT=path.resolve(__dirname,'../mumble');
+const EXT=path.resolve(__dirname,'../scout');
 const claude=`<title>Trip budget - Claude</title><body><div id=r></div><div id=c></div><script>
 window.clicked=[];
 work=()=>{r.innerHTML='<div data-is-streaming="true">thinking</div>';c.innerHTML='<button data-testid="chat-input-stop" aria-label="Stop response">x</button>'};
@@ -43,7 +43,7 @@ let fails=0; const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':JSON.strin
  await says('questions early in a long answer','<ul><li>Why?</li><li>How?</li></ul><p>One.</p><p>Two.</p><p>Three.</p>','finished');
  await cl.evaluate(()=>{work();}); await W(500); await cl.evaluate(()=>ask()); await W(900); ok('question card',(await st()).alert==='question',await st());await shot('3-question');
  await cl.evaluate(()=>perm('Claude wants to use Google Calendar: create event "Dentist" on Friday at 3 PM')); await W(900); let s=await st(); ok('permission',s.alert==='permission'&&s.canAnswer,s); await shot('4-permission');
- await cl.evaluate(()=>perm('Claude wants to use <button>Create file</button> <span>Create file, description</span> from <b>Google Drive</b> <button>Manage connector</button> <a href=#>Privacy Policy\uE123</a></p><div>Title <span>Title, description</span></div><div>Mumble test 2.0</div><div>Content mime type <span>Content mime type, description</span></div><div>application/vnd.google-apps.document</div><p>')); await W(900); s=await st(); ok('clean wording',s.text==='Claude wants to use Create file from Google Drive\nTitle: Mumble test 2.0\nType: Google Doc'&&s.canAnswer,s); await shot('4-permission');
+ await cl.evaluate(()=>perm('Claude wants to use <button>Create file</button> <span>Create file, description</span> from <b>Google Drive</b> <button>Manage connector</button> <a href=#>Privacy Policy\uE123</a></p><div>Title <span>Title, description</span></div><div>Scout test 2.0</div><div>Content mime type <span>Content mime type, description</span></div><div>application/vnd.google-apps.document</div><p>')); await W(900); s=await st(); ok('clean wording',s.text==='Claude wants to use Create file from Google Drive\nTitle: Scout test 2.0\nType: Google Doc'&&s.canAnswer,s); await shot('4-permission');
  await cl.evaluate(()=>perm('Claude wants to use from Google Drive')); await W(900); ok('missing tool name blocks yes/no',!(await st()).canAnswer,await st());
  await cl.evaluate(()=>perm('Claude wants to use <button>Create file</button> from Google Drive')); await W(900);
  ok('yes',await click('Yes')); let c=await cl.evaluate(()=>clicked); ok('yes presses Allow once only',c.length===1&&/Allow once/.test(c[0]),c); ok('back to working',(await st()).state==='working'&&!(await st()).alert,await st());
@@ -62,7 +62,7 @@ let fails=0; const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':JSON.strin
  ok('pop-out open',(await sw.evaluate(()=>pipTab))!==null); 
  await cl.evaluate(()=>perm('Claude wants to use Gmail: search for "flight"')); await ot.bringToFront(); await W(1200); if(p)await p.screenshot({path:'shots/7-pip.png'}).catch(e=>console.log('pip shot',e.message.slice(0,80))); await shot('8-hidden-when-pip');
  const sizes=[[210,88],[330,220],[330,420]];
- const kinds={fin:()=>{work();setTimeout(()=>done('ok'),300)},perm:()=>perm('Claude wants to use <button>Create file</button> <span>Create file, description</span> from Google Drive</p><div>Title <span>Title, description</span></div><div>Mumble test 4</div><p>')};
+ const kinds={fin:()=>{work();setTimeout(()=>done('ok'),300)},perm:()=>perm('Claude wants to use <button>Create file</button> <span>Create file, description</span> from Google Drive</p><div>Title <span>Title, description</span></div><div>Scout test 4</div><p>')};
  for(const k in kinds){await cl.evaluate(kinds[k]);await W(3000);for(const [w,h] of sizes){await p.setViewportSize({width:w,height:h});await W(500);await p.screenshot({path:`shots/pip-${k}-${h}.png`})}}
  if(await sw.evaluate(()=>pipTab)!==null)await sw.evaluate(()=>run(async()=>{pipTab=null;await publish()}));
  const id=sw.url().split('/')[2],op=await ctx.newPage();await op.goto('chrome-extension://'+id+'/creature.html');
